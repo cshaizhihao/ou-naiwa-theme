@@ -1,0 +1,29 @@
+node_modules/
+dist/
+out/
+.DS_Store
+*.log
+
+# local build recovery artifacts
+node_modules.prebuild-backup/
+lightningcss-wasm-*.tgz
+
+# Private configuration and local tooling
+.env
+.env.*
+!.env.example
+.dev.vars
+.wrangler/
+.playwright-cli/
+playwright-report/
+test-results/
+*.pem
+*.key
+*.sqlite
+*.sqlite3
+*.db
+*.db-*
+*.tgz
+
+# Local browser captures
+output/

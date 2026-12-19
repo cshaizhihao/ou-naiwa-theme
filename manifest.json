@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "type": "theme",
+  "id": "ou-naiwa",
+  "name": "OU · 奶蛙值班室",
+  "description": "专业监控台、沉浸式快乐开屏、叶问奶蛙主视觉、网络异常提示与实时流量细节。",
+  "version": "1.11.0",
+  "author": "欧德凯特",
+  "license": "MIT",
+  "engines": {
+    "dstatus": ">=2.26.12.009"
+  },
+  "theme": {
+    "schema": 2,
+    "sdk": 1,
+    "targets": {
+      "web": ">=2.26.12.009"
+    },
+    "entry": "dist/index.html",
+    "pages": [
+      "home",
+      "node",
+      "network-quality",
+      "service-status"
+    ],
+    "settingsSchema": "settings.schema.json"
+  },
+  "homepage": "https://github.com/cshaizhihao/ou-naiwa-theme"
+}

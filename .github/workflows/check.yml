@@ -1,0 +1,29 @@
+name: Theme checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright-core install --with-deps chromium
+      - run: npm run build
+      - run: npm run check:browser
+      - run: npm run pack
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ou-naiwa-theme
+          path: out/*.zip
+          if-no-files-found: error

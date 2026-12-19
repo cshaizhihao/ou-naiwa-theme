@@ -1,0 +1,14 @@
+Naiwa transparent accent assets
+
+Source: https://naiwa.meme/stickers/transparent/
+Direct files: https://cdn.naiwa.meme/stickers/s065.png and the s058/s057/s056/s055/s048/s047/s042 files included here.
+Authors: Ti (TarelX / Milk-Frog), as listed on each source detail page.
+License: MIT. See https://naiwa.meme/about/#license and the individual detail pages.
+
+These source PNGs are retained in public/stickers. The animated WebP variants are generated locally from the MIT PNGs with a restrained float/breathe motion.
+
+Additional user-provided assets:
+- naiwa-power.gif: retained as a licensed sticker asset for optional theme use.
+- naiwa-laugh.gif: used as the transparent home hero.
+- naiwa-crawler.gif: used on traffic usage meters.
+- ou-happy.mp4: user-provided full-screen opening film, stored at the public root.

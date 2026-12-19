@@ -1,0 +1,91 @@
+/* Stable portrait cards: one geometry for online, offline and unlimited nodes. */
+.pulse-home .portrait-grid .pulse-card {
+  --card-title-height: 44px;
+  --card-meters-height: 154px;
+  --card-lines-height: 66px;
+  --card-gap: 8px;
+  grid-template-rows: var(--card-title-height) 28px 22px var(--card-meters-height) 48px 24px var(--card-lines-height) 60px;
+  height: auto;
+  min-height: 0;
+  gap: var(--card-gap);
+  padding: 16px 16px 12px;
+  align-self: start;
+}
+.pulse-home .portrait-grid[data-carrier-lines="false"] .pulse-card {
+  grid-template-rows: var(--card-title-height) 28px 22px var(--card-meters-height) 48px 24px 60px;
+}
+.pulse-home .portrait-grid .pulse-cell { block-size: 540px; contain-intrinsic-size: auto 532px; align-self: start; }
+.pulse-home .portrait-grid[data-carrier-lines="false"] .pulse-cell { block-size: 466px; contain-intrinsic-size: auto 458px; }
+.portrait-grid .identity { min-width: 0; align-items: start; gap: 8px; }
+.portrait-grid .identity .node-travel { flex: 1; min-height: 44px; align-items: start; }
+.portrait-grid .identity .node-travel > :not(a) { margin-top: 5px; }
+.portrait-grid .identity .node-travel > i { margin-top: 8px; }
+.portrait-grid .identity a {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+  white-space: normal; overflow-wrap: anywhere; overflow: hidden;
+  font-size: 15px; line-height: 22px; font-weight: 800; letter-spacing: -.015em;
+}
+.portrait-grid .identity button { width: 32px; height: 32px; flex: none; display: grid; place-items: center; padding: 0; }
+.portrait-grid .subline { min-width: 0; height: 28px; font-size: 11px; gap: 7px; }
+.portrait-grid .node-status-label { flex: none; font-weight: 700; color: var(--card-live); }
+.portrait-grid .subline .card-location { flex: 0 1 auto; max-width: 5em; color: var(--card-subtle); }
+.portrait-grid .subline > span:not(.node-status-label,.card-location) { min-width: 0; flex: 1; text-align: right; }
+.portrait-grid .subline .node-health { flex: none; }
+.portrait-grid .offline-naiwa { width: 48px; height: 48px; top: 50%; }
+.card-specs { display: flex; align-items: center; gap: 12px; min-width: 0; overflow: hidden; color: var(--card-subtle); font-size: 11px; white-space: nowrap; }
+.card-specs > span { display: inline-flex; align-items: center; gap: 4px; min-width: 0; }
+.card-specs svg { opacity: .75; flex: none; }
+.portrait-grid .meters { grid-template-rows: repeat(2, minmax(0, 1fr)); min-height: 0; }
+.portrait-grid .pool-meter { min-width: 0; min-height: 0; }
+.portrait-grid .pool-meter strong { font-size: 19px; font-weight: 750; }
+.portrait-grid .pool-meter strong .ds-unit { font-size: .65em; }
+.portrait-grid .rates { padding-top: 3px; align-items: center; }
+.portrait-grid .rates > span { grid-template-columns: 14px auto; justify-content: center; }
+.portrait-grid .rates .ds-val { justify-content: center; font-size: 17px; }
+.portrait-grid .rates .ds-val > .ds-cell { font-size: inherit; }
+.portrait-grid .rates .ds-val > .ds-cell:not(.ds-unit),
+.portrait-grid .card-traffic .ds-val > .ds-cell:not(.ds-unit) { min-inline-size: 5ch; }
+.portrait-grid .rates .ds-val > .ds-unit { font-size: .68em; min-width: 3.6em; }
+.portrait-grid .rates .ds-cell > span { font-size: inherit; color: inherit; }
+.portrait-grid .latency { min-width: 0; gap: 7px; }
+.portrait-grid .latency > span { min-width: 0; }
+.portrait-grid .latency > span:last-child { margin-left: auto; flex: none; }
+.portrait-grid .card-line-slot { min-height: 0; overflow: hidden; }
+.portrait-grid .card-traffic { height: 60px; min-height: 0; padding: 7px 9px; }
+.portrait-grid .card-traffic-stats > div { min-width: 0; }
+.portrait-grid .card-traffic dd { color: var(--card-data); font-size: 13px; line-height: 1.4; }
+.portrait-grid .card-traffic dd.card-traffic-used { font-size: 15px; }
+.portrait-grid .card-traffic .ds-cell > span { font-size: inherit; color: inherit; }
+.portrait-grid .card-traffic .ds-cell-left { justify-items: end; }
+.portrait-grid .card-traffic .ds-unit { font-size: .75em; }
+.portrait-grid .card-traffic-limit .ds-val { justify-content: flex-end; }
+.ds-val-left { justify-content: flex-start; }
+.ds-val-left .ds-cell-left { justify-items: start; }
+.portrait-grid .pool-meter .flow { transition-duration: 420ms; transition-timing-function: cubic-bezier(.2,.7,.2,1); }
+.portrait-grid .traffic-crawler { transition: left 420ms cubic-bezier(.2,.7,.2,1); }
+.portrait-grid .node-recovery { top: 57px; }
+.node-detail-loading { min-block-size: max(900px, 100svh); }
+/* The selected name exists before the old snapshot and after the new one. */
+@media (prefers-reduced-motion: no-preference) {
+  .node-travel-selected { view-transition-name: ou-node-identity; }
+  ::view-transition-group(ou-node-identity) { animation-duration: 300ms; animation-timing-function: cubic-bezier(.22,1,.36,1); }
+  ::view-transition-old(ou-node-identity), ::view-transition-new(ou-node-identity) { mix-blend-mode: normal; height: 100%; object-fit: contain; object-position: left center; }
+  html[data-ds-nav]::view-transition-group(ds-page-main) { animation-duration: 220ms; }
+  .pulse-card[data-return-highlight="true"] { animation: card-return-light 1.6s ease-out both; }
+  .home-node-row[data-return-highlight="true"] > td { animation: row-return-light 1.6s ease-out both; }
+}
+@keyframes card-return-light {
+  0%, 24% { border-color: #f0d58b; box-shadow: inset 0 0 0 1px #f0d58b80, 0 0 24px #a1e6ce26; }
+  100% { border-color: var(--card-rim); box-shadow: inset 0 1px #bcfce12e, 0 7px 18px var(--shadow); }
+}
+@keyframes row-return-light { 0%, 24% { background-color: #7c734b70; } 100% { background-color: transparent; } }
+@media (max-width: 760px) {
+  .pulse-home .portrait-grid .pulse-card { --card-meters-height: 140px; --card-gap: 7px; padding: 14px 14px 12px; }
+  .pulse-home .portrait-grid .pulse-cell { block-size: 517px; contain-intrinsic-size: auto 509px; }
+  .pulse-home .portrait-grid[data-carrier-lines="false"] .pulse-cell { block-size: 444px; contain-intrinsic-size: auto 436px; }
+  .portrait-grid .identity a { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portrait-grid .pool-meter .flow, .portrait-grid .traffic-crawler, .ds-bar-fill { transition: none; }
+  [data-return-highlight="true"] { outline: 1px solid #f0d58b; outline-offset: -2px; }
+}

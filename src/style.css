@@ -1,0 +1,326 @@
+@import "tailwindcss";
+@source not "../node_modules";
+@source not "../dist";
+@custom-variant dark (&:where([data-color-mode="dark"], [data-color-mode="dark"] *));
+
+:root {
+  --ds-accent: #2563eb;
+  --ds-globe-hi: #ffffff;
+  --ds-globe-mid: #f4f4f5;
+  --ds-globe-edge: #e4e4e7;
+  --ds-globe-rim: rgba(161, 161, 170, 0.52);
+  --ds-globe-grat: rgba(24, 24, 27, 0.055);
+  --ds-globe-back: rgba(24, 24, 27, 0.045);
+  --ds-globe-dot: #a1a1aa;
+  --ds-globe-dot-active: #3f3f46;
+  --ds-globe-dot-focus: #09090b;
+  --ds-globe-label: #18181b;
+  --ds-globe-halo: rgba(255, 255, 255, 0.94);
+  --ds-arc-track: rgba(24, 24, 27, 0.16);
+  --ds-arc-beam: #10b981;
+  --ds-arc-tip: #047857;
+  --ds-flat-land: #f4f4f5;
+  --ds-flat-border: rgba(24, 24, 27, 0.12);
+  --ds-flat-active: #52525b;
+  color-scheme: light;
+}
+
+[data-color-mode="dark"] {
+  --ds-globe-hi: #27272c;
+  --ds-globe-mid: #141418;
+  --ds-globe-edge: #09090b;
+  --ds-globe-rim: rgba(255, 255, 255, 0.16);
+  --ds-globe-grat: rgba(255, 255, 255, 0.055);
+  --ds-globe-back: rgba(255, 255, 255, 0.05);
+  --ds-globe-dot: #71717a;
+  --ds-globe-dot-active: #d4d4d8;
+  --ds-globe-dot-focus: #ffffff;
+  --ds-globe-label: #f4f4f5;
+  --ds-globe-halo: rgba(9, 9, 11, 0.92);
+  --ds-arc-track: rgba(255, 255, 255, 0.14);
+  --ds-arc-beam: #34d399;
+  --ds-arc-tip: #d1fae5;
+  --ds-flat-land: #18181b;
+  --ds-flat-border: rgba(255, 255, 255, 0.08);
+  --ds-flat-active: #a1a1aa;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scrollbar-gutter: stable;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Hiragino Sans GB",
+      "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: #ffffff;
+    @apply text-zinc-950 dark:text-zinc-50;
+  }
+
+  [data-color-mode="dark"] body {
+    background-color: #09090b;
+  }
+}
+
+/* 纯净中性表面卡片 */
+.ds-surface {
+  background-color: #ffffff;
+  border-color: rgba(228, 228, 231, 0.9);
+}
+
+[data-color-mode="dark"] .ds-surface {
+  background-color: rgba(24, 24, 27, 0.72);
+  border-color: rgba(39, 39, 42, 0.95);
+}
+
+/* 开放式主画布：无外框直接落于纯底色 */
+.ds-hero-canvas {
+  background-color: transparent;
+}
+
+/* 浮层菜单与侧滑抽屉：严格不透明纯中性材质 */
+.ds-popover {
+  background-color: #ffffff;
+  border-color: rgba(228, 228, 231, 0.95);
+}
+
+[data-color-mode="dark"] .ds-popover {
+  background-color: #18181b;
+  border-color: rgba(63, 63, 70, 0.85);
+}
+
+.ds-drawer {
+  background-color: #ffffff;
+  border-color: rgba(228, 228, 231, 0.95);
+}
+
+[data-color-mode="dark"] .ds-drawer {
+  background-color: #09090b;
+  border-color: rgba(39, 39, 42, 0.95);
+}
+
+.ds-header-bar {
+  background-color: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+[data-color-mode="dark"] .ds-header-bar {
+  background-color: rgba(9, 9, 11, 0.86);
+}
+
+/* 中轴大球与手机居中球：顶缘与左右保持 100% 完整圆润弧线，仅底缘柔和融入下方地区筛选条之后 */
+.ds-c-globe-mask {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 66%,
+    rgba(0, 0, 0, 0.48) 83%,
+    transparent 97%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 66%,
+    rgba(0, 0, 0, 0.48) 83%,
+    transparent 97%
+  );
+}
+
+/* 平板/半屏左数右球：左有数据配重，右侧刻意微遮渐隐与底部沉入地区条协同实现左右视觉平衡 */
+.ds-c-globe-mask-corner {
+  -webkit-mask-image:
+    linear-gradient(to bottom, black 0%, black 66%, rgba(0, 0, 0, 0.45) 83%, transparent 97%),
+    linear-gradient(to left, transparent 0%, rgba(0, 0, 0, 0.42) 6%, black 15%, black 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, black 0%, black 66%, rgba(0, 0, 0, 0.45) 83%, transparent 97%),
+    linear-gradient(to left, transparent 0%, rgba(0, 0, 0, 0.42) 6%, black 15%, black 100%);
+  mask-composite: intersect;
+}
+
+/* 克制的生命感动效：仅在系统允许动态效果时启用，纯 GPU 合成零重排 */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes ds-live-breathe {
+    0% {
+      transform: scale(0.9);
+      opacity: 0.65;
+    }
+    75% {
+      transform: scale(2.25);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(2.25);
+      opacity: 0;
+    }
+  }
+
+  .ds-live-breathe {
+    animation: ds-live-breathe 2.4s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+  }
+}
+
+/* 零布局抖动数字格：用 SDK Formatted.placeholder 撑住最小宽度，数值变化绝不推挤相邻元素 */
+.ds-val {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.2em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ds-cell {
+  display: inline-grid;
+  justify-items: end;
+}
+
+.ds-cell-left {
+  justify-items: start;
+}
+
+.ds-cell::after {
+  content: attr(data-ph);
+  grid-area: 1 / 1;
+  visibility: hidden;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.ds-cell > span {
+  grid-area: 1 / 1;
+}
+
+.ds-unit {
+  justify-items: start;
+}
+
+/* GPU 合成细进度条：只改 transform 不触发布局重排 */
+.ds-bar-track {
+  position: relative;
+  overflow: hidden;
+  border-radius: 9999px;
+}
+
+.ds-bar-fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 隐藏滚动条（用于移动导航与筛选横向卷动条） */
+.ds-no-scrollbar {
+  scrollbar-width: none;
+}
+
+.ds-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* 快响应防闪加载态：120ms 内返回的数据不闪现加载提示，超出后再平滑淡入 */
+@keyframes ds-delayed-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.ds-delayed-loading {
+  opacity: 0;
+  animation: ds-delayed-fade 150ms ease 120ms forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-delayed-loading {
+    opacity: 1;
+    animation: none;
+  }
+}
+
+/* 浏览器原生 View Transition 换页局部过渡：仅在 data-ds-nav 期间激活，锁死顶栏不动且常态零层叠副作用 */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-ds-nav] {
+    view-transition-name: none;
+  }
+
+  html[data-ds-nav] [data-ds-main] {
+    view-transition-name: ds-page-main;
+  }
+
+  ::view-transition,
+  ::view-transition-group(ds-page-main),
+  ::view-transition-image-pair(ds-page-main) {
+    pointer-events: none;
+  }
+
+  ::view-transition-group(ds-page-main) {
+    animation-duration: 160ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  ::view-transition-old(ds-page-main),
+  ::view-transition-new(ds-page-main) {
+    mix-blend-mode: normal;
+    height: auto;
+    object-fit: none;
+    object-position: top left;
+  }
+
+  ::view-transition-old(ds-page-main) {
+    animation: ds-page-fade-out 120ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  html[data-ds-nav="forward"]::view-transition-new(ds-page-main) {
+    animation: ds-slide-in-forward 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  html[data-ds-nav="back"]::view-transition-new(ds-page-main) {
+    animation: ds-slide-in-back 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes ds-page-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes ds-slide-in-forward {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 4px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ds-slide-in-back {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
