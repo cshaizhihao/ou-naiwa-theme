@@ -1,6 +1,6 @@
 {
   "name": "ou-pulse",
-  "version": "1.11.0",
+  "version": "1.11.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -29,7 +29,7 @@
     "typescript": "^5.8.3",
     "vite": "^6.3.2"
   },
-  "description": "OU · 奶蛙值班室 — DStatus 暗色动态主题",
+  "description": "OU · 奶蛙值班室 — DStatus 明暗动态主题",
   "license": "MIT",
   "homepage": "https://github.com/cshaizhihao/ou-naiwa-theme",
   "repository": {

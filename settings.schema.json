@@ -45,6 +45,18 @@
       "type": "boolean",
       "title": "轻量模式（关闭模糊与装饰动效）",
       "default": false
+    },
+    "showIntro": {
+      "type": "boolean",
+      "title": "播放首页开屏视频",
+      "description": "默认关闭。开启后每个会话首次进入首页播放，默认静音，可跳过或主动开启声音。",
+      "default": false
+    },
+    "showWelcomeBoard": {
+      "type": "boolean",
+      "title": "显示站点欢迎板",
+      "description": "默认关闭。只显示 SDK 站点名称与本机浏览器名称，不请求 IP、地区或访问统计接口。",
+      "default": false
     }
   },
   "additionalProperties": false

@@ -1,14 +1,22 @@
-Naiwa transparent accent assets
+# 8 个边缘点缀的来源记录
 
-Source: https://naiwa.meme/stickers/transparent/
-Direct files: https://cdn.naiwa.meme/stickers/s065.png and the s058/s057/s056/s055/s048/s047/s042 files included here.
-Authors: Ti (TarelX / Milk-Frog), as listed on each source detail page.
-License: MIT. See https://naiwa.meme/about/#license and the individual detail pages.
+这些文件由此前从 naiwa.meme 下载的 PNG 制作为浮动/呼吸 WebP 动画。
+这份许可只描述下表中的点缀，不适用于用户提供的叶问主角、大笑 GIF、开屏视频、音效或展示板。
 
-These source PNGs are retained in public/stickers. The animated WebP variants are generated locally from the MIT PNGs with a restrained float/breathe motion.
+- 原作者：Ti；原项目：TarelX/Milk-Frog。
+- 原作者 NOTICE 明确将角色设计与美术素材按 MIT 许可发布。
+- MIT 允许保留版权与许可声明后使用、修改、打包及再分发，包括 DStatus 官方主题市场分发。
+- 许可全文：../licenses/Naiwa-Accents-MIT.txt。
+- 核验方式：本地原 PNG 与上游原文件 SHA-256 完全一致；未只依据项目名称判断。
+- 原始 PNG 未在运行时使用，已从发行包移除，仅保留派生 WebP。
 
-Additional user-provided assets:
-- naiwa-power.gif: retained as a licensed sticker asset for optional theme use.
-- naiwa-laugh.gif: used as the transparent home hero.
-- naiwa-crawler.gif: used on traffic usage meters.
-- ou-happy.mp4: user-provided full-screen opening film, stored at the public root.
+| 派生动画 | 下载来源 | 上游原文件 | 原 PNG SHA-256 |
+| --- | --- | --- | --- |
+| `naiwa-s057.webp` | https://naiwa.meme/sticker/s057/ | https://github.com/TarelX/Milk-Frog/blob/8aee23b074ca1ab203dc60b0ab1146f53289cf03/assets/generated/young/blink-v2.png | `78a5f80326a26a1d97096a70808e951e32055ef722cde71652134e631db081cc` |
+| `naiwa-s042.webp` | https://naiwa.meme/sticker/s042/ | https://github.com/TarelX/Milk-Frog/blob/8aee23b074ca1ab203dc60b0ab1146f53289cf03/assets/generated/young/confident.png | `e8837b787a7e701951621a66f3c8b923e412c425df8cf02b02956df53f0371d4` |
+| `naiwa-s058.webp` | https://naiwa.meme/sticker/s058/ | https://github.com/TarelX/Milk-Frog/blob/8aee23b074ca1ab203dc60b0ab1146f53289cf03/assets/generated/young/idle.png | `f2f73bd67ac46e173d21a060407c6016c7eea51d09866653a71feffbe8ca1487` |
+| `naiwa-s048.webp` | https://naiwa.meme/sticker/s048/ | https://github.com/TarelX/Milk-Frog/blob/8aee23b074ca1ab203dc60b0ab1146f53289cf03/assets/generated/young/sad.png | `1d43bf9350800eff88fce49dd7e8d4342f7cace4917925591e5e15fb175cbe31` |
+| `naiwa-s065.webp` | https://naiwa.meme/sticker/s065/ | https://github.com/TarelX/Milk-Frog/blob/8aee23b074ca1ab203dc60b0ab1146f53289cf03/assets/generated/young/sleep.png | `b94985d10b6ac9887c7355760e61137f00d3882365da3eee7e5ee3cf6ab1628b` |
+| `naiwa-s056.webp` | https://naiwa.meme/sticker/s056/ | https://github.com/TarelX/Milk-Frog/blob/8aee23b074ca1ab203dc60b0ab1146f53289cf03/assets/generated/young/study.png | `cde9612a7eb24bfc62b2df8a680bd253bee2cc8aa6827b4c1d7450aba04850ad` |
+| `naiwa-s055.webp` | https://naiwa.meme/sticker/s055/ | https://github.com/TarelX/Milk-Frog/blob/8aee23b074ca1ab203dc60b0ab1146f53289cf03/assets/generated/young/work.png | `19223fe4adec8865c72c1a68ed42c278d4f1930bc93c2486f32969fc3b6a6ab5` |
+| `naiwa-s047.webp` | https://naiwa.meme/sticker/s047/ | https://github.com/TarelX/Milk-Frog/blob/8aee23b074ca1ab203dc60b0ab1146f53289cf03/assets/generated/young/yawn.png | `901e510ca218d10c9bae5a9b281d5547fb5cd385fe343cf3ebe484aa5e53e9cb` |

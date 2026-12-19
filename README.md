@@ -2,7 +2,7 @@
 
 # OU · 奶蛙值班室
 
-**一套有点恶搞，也认真展示数据的 DStatus 暗色动态主题。**
+**一套有点恶搞，也认真展示数据的 DStatus 明暗动态主题。**
 
 ![Version](https://img.shields.io/github/v/release/cshaizhihao/ou-naiwa-theme?color=6bc8a0)
 ![Theme SDK](https://img.shields.io/badge/DStatus_Theme_SDK-1-4dafa4)
@@ -17,9 +17,13 @@
 
 ![桌面端首页](docs/screenshots/desktop.webp)
 
-> 预览图使用官方离线沙箱的模拟节点，不包含正式站的私有节点和访客记录。本项目为独立第三方主题，尚未提交官方主题市场。
+> 预览图使用官方离线沙箱模拟节点，不包含生产节点或访客记录。本项目为独立第三方主题；市场上架状态以官方审核结果为准。
 
 ## 看看效果
+
+| 浅色首页 | 浅色详情 |
+| --- | --- |
+| ![浅色首页](docs/screenshots/desktop-light.webp) | ![浅色详情](docs/screenshots/detail-light.webp) |
 
 | 手机首页 | 节点详情 |
 | --- | --- |
@@ -27,23 +31,23 @@
 
 ## 功能
 
-- **暗色展示台**：墨绿与暖金配色、玻璃质感面板、居中页脚；桌面和手机分别适配。当前版本固定使用暗色外观。
+- **明暗展示台**：深色使用墨绿与暖金，浅色使用淡绿与奶白；支持浅色 / 深色 / 跟随系统，初始偏好遵循主控。
 - **竖版节点卡片**：CPU、内存等资源分成两行，展示硬件规格、实时上下行、流量配额、到期信息；支持卡片 / 列表、分组与筛选。
 - **三网线路**：电信、联通、移动的延迟、24 小时状态格与回程标签；是否显示取决于主控数据及站点设置。
-- **会动的奶蛙**：叶问主角点击后大笑五秒并播放笑声；流量进度条爬行动画；离线与无限流量节点使用专属表情；全屏开场视频、分层粒子与页面边缘点缀。
+- **会动的奶蛙**：叶问主角点击后大笑五秒并播放笑声；流量进度条爬行动画；离线与无限流量节点使用专属表情；可选开场视频、分层粒子与页面边缘点缀。开屏默认关闭，启用后默认静音。
 - **细节交互**：卡片按压反馈、首页与详情名称过渡、返回恢复滚动位置和筛选状态、实时数值占位防抖。
-- **易读详情**：暗色资源和网络图表、放大查看、系列显隐、曲线聚焦、手机触摸读数；支持 SDK 提供的当前 TCP 连接数等指标。
+- **易读详情**：适配明暗模式的资源和网络图表、放大查看、系列显隐、曲线聚焦、手机触摸读数；支持 SDK 提供的当前 TCP 连接数等指标。
 - **页面覆盖**：首页、节点详情、网络质量、服务状态，保留主控下发的导航、字段开关、品牌信息和权限限制。
-- **可选访客展示板**：可收起的奶蛙展示板，支持 IP、地区国旗、ASN / 运营商、浏览器和累计访问序号。需另行配置同源 Worker + D1，详见下文。
+- **可选站点欢迎板**：默认关闭，只显示 SDK 提供的站点名称和当前浏览器；支持收起与展开，不请求 IP、地理信息或访客计数接口。
 - **动效节制选项**：支持系统“减少动态效果”、后台页面暂停粒子，并提供轻量模式。
 
-浏览器可能限制带声音自动播放；开屏提供开启声音及跳过入口。主角音效在用户点击后播放，角色恢复时停止。
+开屏只在站长启用后播放，默认静音，提供开启声音与跳过入口。主角音效在用户点击后播放，角色恢复时停止。
 
 ## 安装到 DStatus
 
 推荐 **DStatus `2.26.12.011` 正式版或更新版本**，完整支持 Theme SDK 1 / 主题清单 schema 2。测试通道自 `2.26.12.009.dev-70` 起已支持，因此清单保留 `>=2.26.12.009` 兼容声明。`2.26.12.008` 使用旧主题接口，不支持本包。
 
-1. 在 [Releases](https://github.com/cshaizhihao/ou-naiwa-theme/releases/latest) 下载 **`ou-naiwa-1.11.0.zip`**。
+1. 在 [Releases](https://github.com/cshaizhihao/ou-naiwa-theme/releases/latest) 下载 **`ou-naiwa-1.11.1.zip`**。
 2. 打开 DStatus 后台 **插件 → 已安装 → 主题**，上传此 zip。
 3. 按需打开主题“设置”，然后点击“预览”。
 4. 确认效果后点击“启用”。
@@ -66,6 +70,8 @@
 | `showIspRoutes` | `true` | 三网模式中的回程线路标签 |
 | `showSparklines` | `true` | 默认展开网络趋势与历史图表 |
 | `lightweight` | `false` | 关闭模糊和部分装饰动效 |
+| `showIntro` | `false` | 开启每会话一次的静音开屏，可主动开启声音 |
+| `showWelcomeBoard` | `false` | 显示本站欢迎板，无访客网络请求 |
 
 节点是否公开、哪些字段可以显示、详情页签和导航顺序，继续使用主控的站点设置。主题不会将管理员私有指标开放给访客。
 
@@ -108,35 +114,28 @@ npm run check:browser
 npm run pack
 ```
 
-产物位于 `out/ou-naiwa-1.11.0.zip`。`out/`、`dist/` 和本地配置不会提交到源码仓库。GitHub Actions 会执行构建、浏览器验收及打包，并保留构建附件。
+产物位于 `out/ou-naiwa-1.11.1.zip`。`out/`、`dist/` 和本地配置不会提交到源码仓库。GitHub Actions 会执行构建、浏览器验收及打包，并保留构建附件。
 
 ### 目录
 
 ```text
 src/                    React 页面、组件、Theme SDK 类型与样式
-public/                 动画、音频、视频、展示板和字体相关许可
+public/                 展示素材、字体和逐项许可记录
 docs/                   随模板提供的 SDK 文档、开发规范和沙箱截图
-visitor/                可选 Cloudflare Worker + D1 后端与部署说明
 manifest.json           主题 ID、版本、页面能力与兼容范围
 settings.schema.json    后台可配置的公开外观参数
 AGENTS.md               面向开发者及 AI 编程工具的接入规范
 ```
 
-## 可选访客信息与计数
+## 素材来源与市场修订
 
-**上传主题安装包不会自动部署统计后端。** 仓库附带的实现原用于 `tz.zze.cc` 与 `jbxx.de`，仅请求同源 `/_ou/visit`；安装到其他站点时不会向这两个演示站发送数据。
+主题代码采用 [MIT License](LICENSE)。第三方依赖与素材单独保留原许可，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
-在自己的站点使用，需要修改前端允许域名、Worker 允许域名与基线 SQL，并配置 Cloudflare Worker、D1 数据库和同域路由。完整步骤见 [visitor/README.md](visitor/README.md)。未配置时，展示板只显示可获取的信息，其余显示“暂不可用”。
+- 8 个 `naiwa-s*.webp` 页面边缘点缀由 naiwa.meme 对应 PNG 制成。原 PNG 与 Ti 的上游文件经过 SHA-256 比对，逐项来源及版权记录见 [NAIWA-LICENSE.txt](public/stickers/NAIWA-LICENSE.txt)。它们按 MIT 许可允许修改、打包及通过 DStatus 官方市场分发，附 [原作者完整许可](public/licenses/Naiwa-Accents-MIT.txt)。
+- 维护者提供的叶问主角、大笑动图、开屏视频、音效和展示板由维护者使用 AI 制作，随本主题按 MIT 开源，**明确允许 DStatus 官方市场连同主题打包分发**。见 [AI 素材逐文件声明](public/licenses/AI-ASSETS.md)。这批素材不归属于上述第三方桌宠项目。
+- 公开主题的欢迎板默认关闭，仅显示 SDK 站点名称与本机浏览器名称，不附带私站计数后端，不请求 IP 或访客统计接口。
 
-计数数据库保存匿名事件键、域名、时间和历史基线，不保存 IP、地区、ASN 或浏览器；这些网络信息仅在当前响应中用于展示。计数代表页面访问次数，刷新会增加，不是独立访客人数，也不是防刷系统。Cloudflare 平台日志与主控访问日志由站长自行管理。
-
-## 许可与素材
-
-本项目的自有代码采用 [MIT License](LICENSE)。第三方代码、字体和多媒体的来源与权利边界见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
-
-**奶蛙角色、GIF、开屏视频、音效及访客展示板不因随仓库发布而统一适用 MIT，也不构成对所有使用者的素材再授权。** 维护者使用了自行提供和已获授权的素材；复用、再分发或商用时，请逐项确认许可或替换为自己的素材。不要将整个素材目录作为素材包单独分发。
-
-感谢 [DStatus](https://docs.dstatus.sh/theme-sdk-quickstart) 提供 Theme SDK、React 起步模板和开发工具，感谢 [naiwa.meme](https://naiwa.meme/) 的创作者与素材整理者。
+感谢 [DStatus](https://docs.dstatus.sh/theme-sdk-quickstart)、[naiwa.meme](https://naiwa.meme/) 的素材整理与各原作者；各方署名只对应已核实的具体内容。
 
 ## 官方市场投稿
 

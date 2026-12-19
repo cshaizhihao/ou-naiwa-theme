@@ -336,7 +336,7 @@ export function HomePage() {
   return (
     <div className="pulse-home space-y-3" data-density={settings.density}>
       <NaiwaAccents />
-      <VisitorBoard />
+      {settings.showWelcomeBoard && <VisitorBoard />}
       {ov && <PulseOverview ov={ov} />}
 
       {hasActiveFilters && (

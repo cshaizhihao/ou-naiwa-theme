@@ -6,14 +6,28 @@
   src: url("@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2") format("woff2-variations");
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
-/* Shared ink-green controls, kept above the earlier decorative theme layers. */
+/* Shared controls follow the SDK color mode, including native selects. */
 :root {
+  --control-surface: #f6faf2;
+  --control-raised: #e8f2e7;
+  --control-border: #a3bdae;
+  --control-text: #203e34;
+  --control-muted: #4c685b;
+  --control-accent: #166b52;
+  --control-input: #fffef7;
+  --control-selected: #d4e8d8;
+  --control-hover: #dfeddf;
+}
+[data-color-mode="dark"] {
   --control-surface: #122b2d;
   --control-raised: #1d393b;
   --control-border: #426063;
   --control-text: #edf7f3;
   --control-muted: #b2c8c5;
   --control-accent: #a1e6ce;
+  --control-input: #0c2225;
+  --control-selected: #2b514a;
+  --control-hover: #31544f;
 }
 [data-color-mode="dark"] :is(.ds-popover,.ds-drawer) {
   color: var(--control-text);
@@ -25,48 +39,47 @@
 :is(.ds-popover,.ds-drawer) :is(.text-zinc-400,.text-zinc-500,.text-zinc-600) { color: var(--control-muted); }
 :is(.ds-popover,.ds-drawer) :is(input[type="search"],select), .node-detail select {
   color: var(--control-text);
-  background-color: #0c2225;
+  background-color: var(--control-input);
   border: 1px solid var(--control-border);
   border-radius: 9px;
   max-width: 100%;
-  color-scheme: dark;
 }
 :is(.ds-popover,.ds-drawer) :is(button,input,select):focus-visible,
 :is(.interactive-chart,.appearance-menu,.node-switcher) :is(button,select,input,svg):focus-visible {
   outline: 2px solid var(--control-accent); outline-offset: 3px;
 }
 .appearance-menu button { min-height: 36px; }
-.appearance-menu .ds-popover button[aria-pressed="true"] { background: #2b514a; color: #ddfff1; }
-.node-switcher > button { min-height: 36px; min-width: 36px; border-color: var(--control-border); background: #122b2d; }
+.appearance-menu .ds-popover button[aria-pressed="true"] { background: var(--control-selected); color: var(--control-text); }
+.node-switcher > button { min-height: 36px; min-width: 36px; border-color: var(--control-border); background: var(--control-surface); }
 .node-switcher-popover { width: min(360px, calc(100vw - 32px)); }
 .node-switcher-popover input { min-height: 44px; font-size: 16px; }
 .node-switcher-popover [role="listbox"] { max-height: min(360px, 48dvh); overscroll-behavior: contain; }
 .node-switcher-popover [role="option"] { min-height: 46px; font-size: 13px; padding: 10px; }
-.node-switcher-popover [role="option"][aria-selected="true"] { background: #2b514a; box-shadow: inset 2px 0 var(--control-accent); }
+.node-switcher-popover [role="option"][aria-selected="true"] { background: var(--control-selected); box-shadow: inset 2px 0 var(--control-accent); }
 .node-switcher-name { white-space: normal; overflow-wrap: anywhere; line-height: 1.5; }
 .interactive-chart { color: var(--control-text); }
 .chart-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 0 0 10px; min-height: 34px; }
 .chart-focus-control { display: inline-flex; gap: 8px; align-items: center; min-width: 0; font-size: 12px; color: var(--control-muted); }
 .chart-focus-control > span { flex: none; }
-.interactive-chart .chart-focus-control select { min-width: 0; max-width: min(260px, 43vw); padding: 5px 24px 5px 8px; min-height: 34px; color: var(--control-text); background: #152f32; border: 1px solid var(--control-border); border-radius: 8px; font-size: 13px; text-overflow: ellipsis; }
+.interactive-chart .chart-focus-control select { min-width: 0; max-width: min(260px, 43vw); padding: 5px 24px 5px 8px; min-height: 34px; color: var(--control-text); background: var(--control-input); border: 1px solid var(--control-border); border-radius: 8px; font-size: 13px; text-overflow: ellipsis; }
 .chart-expand-button { margin-left: auto; flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
-.interactive-chart :is(.chart-expand-button,.chart-release-button) { min-height: 34px; padding: 5px 10px; border: 1px solid var(--control-border); border-radius: 8px; background: #193536; color: #c7eee0; font-size: 12px; cursor: pointer; }
-.interactive-chart :is(.chart-expand-button,.chart-release-button):hover { background: #2b514a; border-color: #79ac9f; }
+.interactive-chart :is(.chart-expand-button,.chart-release-button) { min-height: 34px; padding: 5px 10px; border: 1px solid var(--control-border); border-radius: 8px; background: var(--control-raised); color: var(--control-text); font-size: 12px; cursor: pointer; }
+.interactive-chart :is(.chart-expand-button,.chart-release-button):hover { background: var(--control-hover); border-color: var(--control-accent); }
 .interactive-chart .chart-legend button { transition: border-color .15s, background-color .15s; }
-.interactive-chart .chart-legend button[data-focused="true"] { border-color: #a1e6ce; background: #294948; }
+.interactive-chart .chart-legend button[data-focused="true"] { border-color: var(--control-accent); background: var(--control-selected); }
 .chart-series { transition: opacity .16s ease-out; }
 .chart-series.is-focused .chart-series-line { stroke-width: 3; }
 .chart-series .chart-series-line { vector-effect: non-scaling-stroke; }
 .chart-plot { touch-action: pan-y; border-radius: 10px; }
-.chart-interaction-hint { min-height: 32px; display: flex; align-items: center; color: #abc3bf; font-size: 11px; padding-top: 4px; }
+.chart-interaction-hint { min-height: 32px; display: flex; align-items: center; color: var(--control-muted); font-size: 11px; padding-top: 4px; }
 .interactive-chart .chart-release-button { display: inline-flex; gap: 8px; align-items: center; min-height: 28px; font-size: 11px; padding: 2px 8px; }
 .chart-touch-hint { display: none; }
 .chart-dialog.node-detail {
   position: fixed; inset: 0; margin: auto; padding: 0;
   width: min(1220px, calc(100vw - 64px)); max-width: none;
   max-height: calc(100dvh - 48px); overflow: auto; overscroll-behavior: contain;
-  border: 1px solid #50716e; border-radius: 22px;
-  background: #102729; color: var(--control-text);
+  border: 1px solid var(--control-border); border-radius: 22px;
+  background: var(--control-surface); color: var(--control-text);
   box-shadow: 0 30px 120px #0009, inset 0 1px #ffffff12;
 }
 .chart-dialog[open] { animation: chart-open .2s cubic-bezier(.2,.75,.3,1); }
@@ -76,14 +89,14 @@
 .chart-dialog-header > div { min-width: 0; }
 .node-detail .chart-dialog-header h2 { font-size: clamp(18px, 2.2vw, 24px); line-height: 1.4; margin: 0; overflow-wrap: anywhere; }
 .chart-dialog-header p { margin: 5px 0 0; color: var(--control-muted); font-size: 13px; }
-.chart-dialog-close { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border: 1px solid var(--control-border); border-radius: 12px; background: #1d393b; color: #eef8f5; cursor: pointer; }
-.chart-dialog-close:hover { background: #31544f; }
+.chart-dialog-close { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border: 1px solid var(--control-border); border-radius: 12px; background: var(--control-raised); color: var(--control-text); cursor: pointer; }
+.chart-dialog-close:hover { background: var(--control-hover); }
 .chart-dialog .chart-readout { min-height: 60px; }
 .chart-dialog .chart-readout-values { flex-wrap: wrap; white-space: normal; }
 .chart-dialog .chart-readout-values > span > span:nth-child(2) { max-width: min(300px, 70vw); }
 .chart-dialog .chart-empty { min-height: 200px; }
 .node-detail .chart-empty { color: var(--control-muted); line-height: 1.7; }
-.node-detail .chart-empty button { background: #23443e; color: #e3fff2; border-color: #689388; }
+.node-detail .chart-empty button { background: var(--control-raised); color: var(--control-text); border-color: var(--control-border); }
 @keyframes chart-open { from { opacity: 0; transform: translateY(12px) scale(.985); } to { opacity: 1; transform: none; } }
 @keyframes control-appear { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 @media (pointer: coarse) {

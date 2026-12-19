@@ -20,13 +20,7 @@ async function bootstrap() {
   }
 
   try {
-    // This installation deliberately uses a single dark presentation.
-    ds.colorMode.set("dark");
     await ds.init();
-    ds.colorMode.set("dark");
-    ds.colorMode.subscribe(() => {
-      if (ds.colorMode.get().preference !== "dark") ds.colorMode.set("dark");
-    });
   } catch (error) {
     const el = document.getElementById("app");
     if (el) {

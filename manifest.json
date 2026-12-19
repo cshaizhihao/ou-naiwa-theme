@@ -3,8 +3,8 @@
   "type": "theme",
   "id": "ou-naiwa",
   "name": "OU · 奶蛙值班室",
-  "description": "专业监控台、沉浸式快乐开屏、叶问奶蛙主视觉、网络异常提示与实时流量细节。",
-  "version": "1.11.0",
+  "description": "明暗双模式动态展示主题、奶蛙交互主视觉、三网线路与实时资源图表。",
+  "version": "1.11.1",
   "author": "欧德凯特",
   "license": "MIT",
   "engines": {

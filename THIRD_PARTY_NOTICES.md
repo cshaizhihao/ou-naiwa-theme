@@ -1,6 +1,6 @@
 # 来源与第三方许可
 
-本仓库的自有代码按 [MIT](LICENSE) 开源。此许可不改变第三方依赖、字体、角色形象以及用户提供的多媒体素材的原有权利。
+本仓库的自有代码和维护者提供的 AI 生成素材按 [MIT](LICENSE) 开源。第三方代码、字体及额外下载的点缀按下表保留各自来源与许可。
 
 | 内容 | 来源 | 许可与说明 |
 | --- | --- | --- |
@@ -9,14 +9,14 @@
 | Lucide 图标 | Lucide Contributors；部分图标源自 Cole Bemis 的 Feather | ISC / MIT，见 [许可全文](public/licenses/Lucide-ISC-MIT.txt) |
 | Nunito Variable | The Nunito Project Authors | SIL OFL 1.1，见 [许可全文](public/licenses/Nunito-OFL.txt) |
 | ZCOOL KuaiLe | The ZCOOL KuaiLe Project Authors | SIL OFL 1.1，见 [许可全文](public/licenses/ZCOOL-KuaiLe-OFL.txt) |
-| `s065 / s058 / s057 / s056 / s055 / s048 / s047 / s042` 原图与 `naiwa-s*.webp` 派生动画 | [naiwa.meme](https://naiwa.meme/stickers/transparent/)，Ti / TarelX / Milk-Frog；逐件详情页信息为准 | 原素材记录见 [NAIWA-LICENSE.txt](public/stickers/NAIWA-LICENSE.txt)。派生动画保留来源说明。 |
-| 其他奶蛙角色图、GIF、卡片表情、开屏视频、笑声音效、访客展示板 | 项目维护者提供的素材 | 维护者声明已获得 naiwa.meme 素材使用授权。这些文件**不因随仓库发布而自动适用本项目 MIT 许可**，也不构成对第三方的再授权。 |
+| 8 个 `naiwa-s*.webp` 页面边缘点缀 | 由 naiwa.meme 的对应 PNG 派生；原作者 Ti，原项目 TarelX/Milk-Frog | **MIT，可修改和再分发，包括通过 DStatus 官方市场随主题分发。** 见 [逐文件来源与 SHA-256](public/stickers/NAIWA-LICENSE.txt) 和 [原作者 MIT 全文](public/licenses/Naiwa-Accents-MIT.txt)。 |
+| 叶问主角、大笑 GIF、爬行 GIF、卡片表情、开屏视频、笑声音效、展示板与顶部精灵图 | 维护者 cshaizhihao（OU-deCat / 欧德凯特）使用 AI 制作并提供，包含其后期加工与转码文件 | **MIT，允许 DStatus 官方插件市场连同主题向所有站长打包分发；允许接收者依 MIT 条款使用、修改与再分发。** 见 [逐文件生成来源声明](public/licenses/AI-ASSETS.md) 和 [MIT 全文](public/licenses/PROJECT-LICENSE.txt)。 |
 
-## 角色和多媒体素材
+## 分发许可
 
-[naiwa.meme 的授权说明](https://naiwa.meme/about/#license) 按素材区分来源和许可。二创作者的许可只覆盖其创作部分，不代表原角色形象的权利方授权；网站的视频也不统一适用图片的开源许可。
+本主题随包素材均已在上表给出来源和分发条款。维护者明确允许 DStatus 官方插件市场构建、打包、托管并向站长分发本主题及随包素材。维护者提供的 AI 生成素材依项目 MIT 许可开放；8 个第三方边缘点缀保留原作者 Ti 的 MIT 版权与许可声明；字体与依赖遵循各自许可。
 
-本项目保留维护者已授权使用的多媒体以便还原主题效果。复用、再分发或商用时，请逐项确认权利；未取得所需许可时，请替换 `public/stickers/`、`public/audio/`、`public/ou-happy.mp4`、`public/visitor-board.png`、`public/visitor-peek.webp` 和 `src/naiwa.png` 中涉及的素材。不要将整个素材目录作为单独素材包再发布。
+素材许可只涵盖许可方可授予的权利，不转让第三方既有角色、商标等权利。
 
 ## 运行时数据
 

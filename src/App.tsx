@@ -31,7 +31,7 @@ function LoadingCurtain({ onDone, skipVideo = false }: { onDone: () => void; ski
   const exitTimerRef = useRef<number | null>(null);
   const finishedRef = useRef(false);
   const [fading, setFading] = useState(false);
-  const [soundBlocked, setSoundBlocked] = useState(false);
+  const [soundBlocked, setSoundBlocked] = useState(true);
   const [progress, setProgress] = useState(0);
 
   const finish = useCallback(() => {
@@ -52,13 +52,12 @@ function LoadingCurtain({ onDone, skipVideo = false }: { onDone: () => void; ski
     let cancelled = false;
     const start = async () => {
       video.volume = 0.8;
-      video.muted = false;
+      video.muted = true;
       try {
         await video.play();
       } catch {
         if (cancelled) return;
-        // Browsers commonly reject unprompted audio. Keep the film playing muted,
-        // then let the visitor opt into sound with one deliberate click.
+        // Keep sound opt-in; failure must never trap the visitor in the intro.
         video.muted = true;
         setSoundBlocked(true);
         try {
@@ -111,6 +110,7 @@ function LoadingCurtain({ onDone, skipVideo = false }: { onDone: () => void; ski
         src={assetUrl("ou-happy.mp4")}
         poster={assetUrl("stickers/naiwa-happy-poster.jpg")}
         autoPlay
+        muted
         playsInline
         preload="auto"
         onTimeUpdate={(event) => {
@@ -121,7 +121,7 @@ function LoadingCurtain({ onDone, skipVideo = false }: { onDone: () => void; ski
       />
       <div className="ou-loading-vignette" aria-hidden="true" />
       <div className="ou-loading-corner ou-loading-corner-top" aria-hidden="true">
-        <span className="ou-loading-dot" /> OU / FIELD RECORDING
+        <span className="ou-loading-dot" /> 奶蛙神力注入中
       </div>
       <div className="ou-loading-corner ou-loading-corner-bottom" aria-hidden="true">
         HAPPY PROTOCOL · {Math.round(progress * 100)}%
@@ -129,7 +129,7 @@ function LoadingCurtain({ onDone, skipVideo = false }: { onDone: () => void; ski
       <div className="ou-loading-actions">
         {soundBlocked && (
           <button type="button" className="ou-loading-sound" onClick={() => void enableSound()}>
-            开启声音并进入
+            开启声音
           </button>
         )}
         <button type="button" className="ou-loading-skip" onClick={finish}>
@@ -190,7 +190,7 @@ export function App() {
     return () => window.removeEventListener("popstate", markHomeHistoryReturn);
   }, []);
   useLayoutEffect(() => {
-    if (route.page !== "home" || introStarted.current ||
+    if (!settings.showIntro || route.page !== "home" || introStarted.current ||
         window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     introStarted.current = true;
     try {
@@ -200,7 +200,10 @@ export function App() {
       // The ref still keeps this to one playback per document.
     }
     setLoading(true);
-  }, [route.page]);
+  }, [route.page, settings.showIntro]);
+  useEffect(() => {
+    if (!settings.showIntro || route.page !== "home") setLoading(false);
+  }, [route.page, settings.showIntro]);
   const conn = useStore(ds.connection);
 
   useEffect(() => {
@@ -310,7 +313,9 @@ export function App() {
                 href={cfg.navigation.logoHref}
                 className="flex max-w-full shrink-0 items-center gap-2 text-sm font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 sm:max-w-2/5"
               >
-                <span aria-hidden="true" className="router-wa" />
+                {cfg.site.logoUrl ? (
+                  <img src={cfg.site.logoUrl} alt="" className="h-8 w-8 shrink-0 object-contain" />
+                ) : <span aria-hidden="true" className="router-wa" />}
                 <span className="truncate max-w-[10rem] sm:max-w-none">
                   {cfg.site.name || "DStatus"}
                 </span>
