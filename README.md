@@ -41,7 +41,7 @@
 
 ## 安装到 DStatus
 
-需要支持 Theme SDK 1 / 主题清单 schema 2 的 DStatus，清单声明最低 `2.26.12.009`；早期开发构建需 `2.26.12.009.dev-70` 或更新版本，建议先升级到官方最新稳定版。`2.26.12.008` 使用旧主题接口，不支持本包。
+推荐 **DStatus `2.26.12.011` 正式版或更新版本**，完整支持 Theme SDK 1 / 主题清单 schema 2。测试通道自 `2.26.12.009.dev-70` 起已支持，因此清单保留 `>=2.26.12.009` 兼容声明。`2.26.12.008` 使用旧主题接口，不支持本包。
 
 1. 在 [Releases](https://github.com/cshaizhihao/ou-naiwa-theme/releases/latest) 下载 **`ou-naiwa-1.11.0.zip`**。
 2. 打开 DStatus 后台 **插件 → 已安装 → 主题**，上传此 zip。
@@ -137,6 +137,12 @@ AGENTS.md               面向开发者及 AI 编程工具的接入规范
 **奶蛙角色、GIF、开屏视频、音效及访客展示板不因随仓库发布而统一适用 MIT，也不构成对所有使用者的素材再授权。** 维护者使用了自行提供和已获授权的素材；复用、再分发或商用时，请逐项确认许可或替换为自己的素材。不要将整个素材目录作为素材包单独分发。
 
 感谢 [DStatus](https://docs.dstatus.sh/theme-sdk-quickstart) 提供 Theme SDK、React 起步模板和开发工具，感谢 [naiwa.meme](https://naiwa.meme/) 的创作者与素材整理者。
+
+## 官方市场投稿
+
+官方现已支持在 [投稿页面](https://market.dstatus.sh/submit) 填入公开仓库地址，自动拉取源码并构建、体检和审核。也可按照 [最新官方投稿文档](https://github.com/fev125/dstatus-theme-sdk/blob/main/docs/%E6%8A%95%E7%A8%BF.md) 使用 CLI 或 HTTP API。
+
+源码公开与 Release 发布不代表已通过市场审核。请以官方返回的投稿状态为准；在上架前，可使用本仓库 Release 安装包手动安装。
 
 ## 反馈与更新
 
