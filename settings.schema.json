@@ -55,14 +55,8 @@
     "showWelcomeBoard": {
       "type": "boolean",
       "title": "显示站点欢迎板",
-      "description": "显示可收起的奶蛙欢迎板。关闭后不请求访客 IP 信息。",
-      "default": true
-    },
-    "showVisitorNetwork": {
-      "type": "boolean",
-      "title": "欢迎板自动获取 IP 信息（IP.SB）",
-      "description": "欢迎板开启时默认请求 https://api.ip.sb/geoip，展示当前访客的公网 IP、地区、ASN 与网络组织。不带 Cookie、页面路径或节点数据；IP.SB 可见连接 IP 及浏览器跨域请求的站点来源。不计数，不在主题中持久保存。可关闭此项停止查询。",
-      "default": true
+      "description": "默认关闭。只显示 SDK 站点名称与本机浏览器名称，不请求 IP、地区或访问统计接口。",
+      "default": false
     }
   },
   "additionalProperties": false

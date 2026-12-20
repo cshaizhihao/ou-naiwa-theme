@@ -93,7 +93,6 @@ interface ThemeUserSettings {
   showSparklines: boolean;
   showIntro: boolean;
   showWelcomeBoard: boolean;
-  showVisitorNetwork: boolean;
 }
 
 /** 订阅站点配置（后台修改配置或主题设置后自动响应更新） */
@@ -120,10 +119,9 @@ export function useThemeSettings(): ThemeUserSettings {
       showIspRoutes: raw.showIspRoutes !== false,
       showSparklines: raw.showSparklines !== false,
       showIntro: raw.showIntro === true,
-      showWelcomeBoard: raw.showWelcomeBoard !== false,
-      showVisitorNetwork: raw.showVisitorNetwork !== false
+      showWelcomeBoard: raw.showWelcomeBoard === true
     }),
-    [raw.accentColor, raw.density, raw.layoutWidth, raw.showIspRoutes, raw.showSparklines, raw.showIntro, raw.showWelcomeBoard, raw.showVisitorNetwork]
+    [raw.accentColor, raw.density, raw.layoutWidth, raw.showIspRoutes, raw.showSparklines, raw.showIntro, raw.showWelcomeBoard]
   );
 }
 

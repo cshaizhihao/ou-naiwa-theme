@@ -38,7 +38,7 @@
 - **细节交互**：卡片按压反馈、首页与详情名称过渡、返回恢复滚动位置和筛选状态、实时数值占位防抖。
 - **易读详情**：适配明暗模式的资源和网络图表、放大查看、系列显隐、曲线聚焦、手机触摸读数；支持 SDK 提供的当前 TCP 连接数等指标。
 - **页面覆盖**：首页、节点详情、网络质量、服务状态，保留主控下发的导航、字段开关、品牌信息和权限限制。
-- **访客欢迎板**：自动展示当前访客的公网 IP、地区国旗、ASN、网络组织与浏览器，数据来自 IP.SB；无需密钥或自建服务。保留收起展开动画，可关闭查询或整个面板，不进行访问计数。
+- **可选站点欢迎板**：默认关闭，只显示 SDK 提供的站点名称和当前浏览器；支持收起与展开，不请求 IP、地理信息或访客计数接口。
 - **动效节制选项**：支持系统“减少动态效果”、后台页面暂停粒子，并提供轻量模式。
 
 开屏只在站长启用后播放，默认静音，提供开启声音与跳过入口。主角音效在用户点击后播放，角色恢复时停止。
@@ -47,7 +47,7 @@
 
 推荐 **DStatus `2.26.12.011` 正式版或更新版本**，完整支持 Theme SDK 1 / 主题清单 schema 2。测试通道自 `2.26.12.009.dev-70` 起已支持，因此清单保留 `>=2.26.12.009` 兼容声明。`2.26.12.008` 使用旧主题接口，不支持本包。
 
-1. 在 [Releases](https://github.com/cshaizhihao/ou-naiwa-theme/releases/latest) 下载 **`ou-naiwa-1.11.2.zip`**。
+1. 在 [Releases](https://github.com/cshaizhihao/ou-naiwa-theme/releases/latest) 下载 **`ou-naiwa-1.11.1.zip`**。
 2. 打开 DStatus 后台 **插件 → 已安装 → 主题**，上传此 zip。
 3. 按需打开主题“设置”，然后点击“预览”。
 4. 确认效果后点击“启用”。
@@ -71,22 +71,11 @@
 | `showSparklines` | `true` | 默认展开网络趋势与历史图表 |
 | `lightweight` | `false` | 关闭模糊和部分装饰动效 |
 | `showIntro` | `false` | 开启每会话一次的静音开屏，可主动开启声音 |
-| `showWelcomeBoard` | `true` | 显示本站欢迎板；关闭后不进行 IP 查询 |
-| `showVisitorNetwork` | `true` | 欢迎板内自动查询 IP.SB，关闭后仅显示站名和浏览器 |
+| `showWelcomeBoard` | `false` | 显示本站欢迎板，无访客网络请求 |
 
 节点是否公开、哪些字段可以显示、详情页签和导航顺序，继续使用主控的站点设置。主题不会将管理员私有指标开放给访客。
 
 SDK 尚未提供的 TCP 连接历史、负载历史、磁盘读写历史及管理员诊断能力，可通过详情页的原版入口查看，具体权限由主控校验。主题不会用浏览器临时采样代替服务器历史。
-
-### IP 信息与隐私
-
-欢迎板开启且 `showVisitorNetwork` 为 `true` 时，浏览器直接向 **`https://api.ip.sb/geoip`** 发起一次 HTTPS 查询。无需填写密钥，也不请求主题维护者的服务器。主题不进行访问次数、独立访客或历史记录统计，不把查询结果写入任何浏览器持久存储或站点数据库。
-
-请求使用 `credentials: "omit"`、`referrerPolicy: "no-referrer"`，不发送 Cookie、页面路径、节点信息或管理员凭据。IP.SB 作为查询服务方能看到访客的连接 IP，以及浏览器跨域请求自带的 `Origin` 站点来源和常规网络请求元数据；其日志与数据处理遵循 [IP.SB 服务说明](https://ip.sb/)。主题内也提供 IP.SB 来源链接。
-
-单次查询 5 秒超时，同一页面文档内切换路由或收起展开不重复请求。遇到断网、服务限流、CORS / CSP 拦截、格式错误等情况，网络字段显示“暂不可用”，不阻塞主题首屏。结果表示 IP 出口的归属地，使用代理时可能与实际所在地不同。ASN 对应的网络组织也未必是用户的宽带品牌。
-
-站长可关闭 `showVisitorNetwork` 停止后续查询，或关闭 `showWelcomeBoard` 隐藏整个面板。已有 `showWelcomeBoard: false` 的站点升级后继续保持关闭。若主控 CSP 限制外联，需在官方支持的白名单中允许 `connect-src https://api.ip.sb`，无需放开任意域名。IP.SB 的可用性、配额和使用条件以其官方说明为准。
 
 ## 本地开发
 
@@ -125,7 +114,7 @@ npm run check:browser
 npm run pack
 ```
 
-产物位于 `out/ou-naiwa-1.11.2.zip`。`out/`、`dist/` 和本地配置不会提交到源码仓库。GitHub Actions 会执行构建、浏览器验收及打包，并保留构建附件。
+产物位于 `out/ou-naiwa-1.11.1.zip`。`out/`、`dist/` 和本地配置不会提交到源码仓库。GitHub Actions 会执行构建、浏览器验收及打包，并保留构建附件。
 
 ### 目录
 
@@ -144,7 +133,7 @@ AGENTS.md               面向开发者及 AI 编程工具的接入规范
 
 - 8 个 `naiwa-s*.webp` 页面边缘点缀由 naiwa.meme 对应 PNG 制成。原 PNG 与 Ti 的上游文件经过 SHA-256 比对，逐项来源及版权记录见 [NAIWA-LICENSE.txt](public/stickers/NAIWA-LICENSE.txt)。它们按 MIT 许可允许修改、打包及通过 DStatus 官方市场分发，附 [原作者完整许可](public/licenses/Naiwa-Accents-MIT.txt)。
 - 维护者提供的叶问主角、大笑动图、开屏视频、音效和展示板由维护者使用 AI 制作，随本主题按 MIT 开源，**明确允许 DStatus 官方市场连同主题打包分发**。见 [AI 素材逐文件声明](public/licenses/AI-ASSETS.md)。这批素材不归属于上述第三方桌宠项目。
-- 欢迎板不附带私站计数后端；1.11.2 起提供明确披露、可关闭的 IP.SB 查询，不进行访问统计。主控监控数据仍完全由 SDK 提供。此项外部查询的市场可用性以对应版本的官方审核结论为准。
+- 公开主题的欢迎板默认关闭，仅显示 SDK 站点名称与本机浏览器名称，不附带私站计数后端，不请求 IP 或访客统计接口。
 
 感谢 [DStatus](https://docs.dstatus.sh/theme-sdk-quickstart)、[naiwa.meme](https://naiwa.meme/) 的素材整理与各原作者；各方署名只对应已核实的具体内容。
 
