@@ -4,7 +4,7 @@
   "id": "ou-naiwa",
   "name": "OU · 奶蛙值班室",
   "description": "明暗双模式动态展示主题、奶蛙交互主视觉、三网线路与实时资源图表。",
-  "version": "1.11.1",
+  "version": "1.11.2",
   "author": "欧德凯特",
   "license": "MIT",
   "engines": {
