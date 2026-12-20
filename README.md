@@ -19,6 +19,8 @@
 
 > 预览图使用官方离线沙箱模拟节点，不包含生产节点或访客记录。本项目为独立第三方主题；市场上架状态以官方审核结果为准。
 
+> **稳定版为 v1.11.1。** v1.11.2 曾尝试通过 IP.SB 自动展示访客网络信息，但官方市场禁止主题运行期外域请求，且主题 CSP 不开放外域接口白名单，因此该实验版本未获通过。实现保留在 [`experimental/ip-sb-geoip`](https://github.com/cshaizhihao/ou-naiwa-theme/tree/experimental/ip-sb-geoip) 分支，不能作为官方市场可用功能。主分支继续使用 SDK 提供的数据，不包含访客 IP 查询或计数。详见 [本次审核结论](https://market.dstatus.sh/submit?id=sub_919ef670)。
+
 ## 看看效果
 
 | 浅色首页 | 浅色详情 |
